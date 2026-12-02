@@ -2,36 +2,357 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Our Little Universe ❤️</title>
-  <style>
-    body {
-      background: #10070b;
-      color: #fff1f4;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 30px 18px;
-    }
-    h1 { color: #ff4268; margin-top: 100px; }
-    p { color: #f3c5d0; }
-    button {
-      background: #ff4268;
-      color: white;
-      border: 0;
-      border-radius: 30px;
-      padding: 14px 22px;
-      font-size: 16px;
-      margin-top: 20px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Universe ❤️</title>
+<style>
+:root {
+  --bg: #10070b;
+  --card: #211017;
+  --pink: #ff4268;
+  --soft: #ffd5df;
+  --white: #fff5f7;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--white);
+  font-family: Georgia, "Times New Roman", serif;
+  text-align: center;
+}
+section { padding: 70px 18px; }
+h1, h2 { color: var(--pink); }
+h1 { font-size: clamp(2.5rem, 11vw, 4.5rem); }
+h2 { font-size: 2rem; }
+p { line-height: 1.8; color: var(--soft); }
+button {
+  border: 0;
+  border-radius: 30px;
+  background: var(--pink);
+  color: white;
+  padding: 14px 23px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 8px;
+}
+button:active { transform: scale(.97); }
+.hero {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px;
+  background: radial-gradient(ellipse at top, #541326 0%, transparent 60%), var(--bg);
+  overflow: hidden;
+}
+.eyebrow {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font: 11px Arial, sans-serif;
+  color: #ff9eb4;
+}
+.heart {
+  color: var(--pink);
+  font-size: 25px;
+  animation: beat 1.4s infinite;
+}
+@keyframes beat {
+  50% { transform: scale(1.2); }
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.wrap { max-width: 850px; margin: auto; }
+.section-note { max-width: 520px; margin: 0 auto 30px; }
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 700px;
+  margin: 30px auto;
+}
+.photo {
+  background: var(--card);
+  border: 1px solid #572334;
+  border-radius: 15px;
+  overflow: hidden;
+  padding: 8px 8px 14px;
+  transform: rotate(-1deg);
+}
+.photo:nth-child(even) { transform: rotate(1deg); }
+.photo img {
+  display: block;
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 9px;
+  background: #321521;
+}
+.photo figcaption {
+  color: var(--soft);
+  font-size: 13px;
+  margin-top: 12px;
+}
+.tree {
+  max-width: 520px;
+  margin: 30px auto;
+  padding: 24px 14px;
+  border: 1px solid #542033;
+  border-radius: 22px;
+  background: linear-gradient(145deg, #241019, #13090e);
+}
+.hearts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  max-width: 330px;
+  margin: 24px auto;
+}
+.heart-btn {
+  min-height: 76px;
+  font-size: 29px;
+  padding: 10px;
+  background: #401326;
+  border: 1px solid #a92e50;
+}
+.message {
+  display: none;
+  background: #321521;
+  padding: 20px;
+  border-radius: 15px;
+  margin: 18px auto 0;
+  max-width: 420px;
+  color: var(--soft);
+  line-height: 1.8;
+}
+.message.show { display: block; animation: rise .4s ease; }
+.letter {
+  max-width: 620px;
+  margin: 25px auto;
+  padding: 28px 22px;
+  border: 1px solid #713047;
+  border-radius: 18px;
+  background: var(--card);
+  text-align: left;
+}
+.small { font: 12px Arial, sans-serif; color: #dba7b6; }
+.final {
+  background: radial-gradient(ellipse at bottom, #551329, transparent 70%);
+  padding-bottom: 100px;
+}
+.hidden-wish {
+  display: none;
+  max-width: 560px;
+  margin: 25px auto;
+  padding: 25px 20px;
+  border: 1px solid #8c2c48;
+  border-radius: 18px;
+  background: #211017;
+  animation: rise .6s ease;
+}
+.hidden-wish.show { display: block; }
+footer { padding: 20px; color: #bd8192; font-size: 12px; }
+@media (max-width: 420px) {
+  .photo img { height: 165px; }
+  section { padding: 58px 14px; }
+  .letter { padding: 22px 17px; }
+}
+</style>
 </head>
 <body>
-  <h1>Our Little Universe ❤️</h1>
-  <p>Ek chulbuli si patakha aur uska bhediya… 🐺</p>
-  <p>A little universe made just for you, Varsha. 💗</p>
-  <button onclick="alert('Welcome to our universe, meri Chulbuli Maqbuli Patakha! ❤️')">
+
+<section class="hero" id="home">
+  <div class="eyebrow">A tiny world, just for us</div>
+  <div class="heart">♥</div>
+  <h1>Our Little<br>Universe</h1>
+  <p>Ek chulbuli si patakha aur uska bhediya… 🐺❤️</p>
+  <p>Made with all my love, for you, Varsha.</p>
+  <button onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
     Enter Our Universe ✨
   </button>
+  <div class="small">Vardhan × Varsha · Since 20 November 2026</div>
+</section>
+
+<section id="memories">
+  <div class="wrap">
+    <div class="eyebrow">Little pieces of us</div>
+    <h2>Our Memories 📸</h2>
+    <p class="section-note">
+      Har photo ki apni story hai, aur har story mein meri favourite person tum ho. ❤️
+    </p>
+    <div class="gallery">
+      <figure class="photo">
+        <img src="IMG-20261104-WA0011.jpg" alt="Our memory" loading="lazy">
+        <figcaption>One of my favourite people 💗</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="IMG-20261108-WA0020.jpg" alt="A special memory" loading="lazy">
+        <figcaption>Just us being us ✨</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="IMG-20261115-WA0003.jpg" alt="A little memory" loading="lazy">
+        <figcaption>My kind of happiness 🫶</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="IMG-20261115-WA0009.jpg" alt="Another memory" loading="lazy">
+        <figcaption>My Chulbuli Maqbuli Patakha ❤️</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="IMG_20261108_203507_149.jpg" alt="A favourite photo" loading="lazy">
+        <figcaption>Cutest chaos ever 🌷</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="IMG_20261117_220019_336.jpg" alt="A special photo" loading="lazy">
+        <figcaption>More memories with you 💞</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="IMG_20261130_201818_537.jpg" alt="A recent memory" loading="lazy">
+        <figcaption>And many more to come 🌙</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="Snapchat-1300700244.jpg" alt="A funny memory" loading="lazy">
+        <figcaption>Our funny little world 😂</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="file_000000006a208230952a78492e9461fe.png" alt="A saved memory" loading="lazy">
+        <figcaption>My favourite kind of view 💘</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="file_0000000085e482119853e32de5d4c44e.png" alt="A sweet memory" loading="lazy">
+        <figcaption>Us, in our own universe 🌌</figcaption>
+      </figure>
+      <figure class="photo">
+        <img src="file_00000000d61882118112d9527f34b1f4.png" alt="One more memory" loading="lazy">
+        <figcaption>Always another reason to smile 💋</figcaption>
+      </figure>
+    </div>
+    <p class="small">Every little moment with you is special. ❤️</p>
+  </div>
+</section>
+
+<section id="hearts">
+  <div class="wrap">
+    <div class="eyebrow">Tap a heart</div>
+    <h2>Five Little Reasons 💌</h2>
+    <p class="section-note">Har heart mein tumhare liye ek chhoti si baat chhupi hai.</p>
+    <div class="tree">
+      <div style="font-size:48px">🌳</div>
+      <div class="hearts">
+        <button class="heart-btn" onclick="showMessage(0)" aria-label="First heart">❤️</button>
+        <button class="heart-btn" onclick="showMessage(1)" aria-label="Second heart">💗</button>
+        <button class="heart-btn" onclick="showMessage(2)" aria-label="Third heart">💖</button>
+        <button class="heart-btn" onclick="showMessage(3)" aria-label="Fourth heart">💕</button>
+        <button class="heart-btn" onclick="showMessage(4)" aria-label="Fifth heart">💘</button>
+      </div>
+      <div id="heart-message" class="message" aria-live="polite"></div>
+      <p class="small">Psst… saare hearts tap karna. 🤭</p>
+    </div>
+  </div>
+</section>
+
+<section id="letter">
+  <div class="wrap">
+    <div class="eyebrow">From my heart to yours</div>
+    <h2>A Little Letter 💌</h2>
+    <div class="letter">
+      <p>Happy Birthday in advance, meri pyaari Varsha. ❤️🎂</p>
+      <p>
+        My life was empty without you. Tumne meri life mein aake
+        spark di, mujhe motivate kiya aur better hone ke liye inspire kiya.
+        Ngl, tumne mujhe life ko aur achhe se jeena sikhaya lol. 🥹
+      </p>
+      <p>
+        Ab mere sapno mein ek aur sapna hai — ki agar hum dono aise hi
+        khush rahein aur future mein bhi ek doosre ko choose karein,
+        toh ek din tumse shaadi karun aur tumhare saath life mein aage badhun. ❤️
+      </p>
+      <p>
+        I wish tumhe duniya ki saari khushiyan milein, tumhare saare dreams
+        poore hon, aur tumhare face pe hamesha woh cute si smile rahe.
+        Aansu aayein toh bas khushi wale. 🫶
+      </p>
+      <p>
+        Main chahta hoon ki tum apne dreams chase karo, apni life mein grow
+        karo, aur yaad rakho ki tumhari feelings aur happiness matter karti hain.
+        Main tumhe support karna chahta hoon, tumhare saath memories banana
+        chahta hoon, aur har din tumhe pyaar feel karwana chahta hoon.
+      </p>
+      <p>
+        Thank you meri life ka itna pyaara part banne ke liye.
+        Happy Birthday, meri Chulbuli Maqbuli Patakha. I love you sooo much. ❤️
+      </p>
+      <p style="text-align:right">— Tumhara bhediya 🐺</p>
+    </div>
+  </div>
+</section>
+
+<section id="song">
+  <div class="wrap">
+    <div class="eyebrow">Our little soundtrack</div>
+    <h2>One Song, One Feeling 🎶</h2>
+    <p class="section-note">
+      “Something Going On” — because I know you love this one. ❤️
+    </p>
+    <button onclick="window.open('https://www.youtube.com/results?search_query=Something+Going+On+song','_blank')">
+      Play Our Song 🎧
+    </button>
+    <p class="small">Tap to find the song and play it.</p>
+  </div>
+</section>
+
+<section class="final" id="birthday">
+  <div class="wrap">
+    <div class="eyebrow">One last little surprise</div>
+    <h2>For My Birthday Girl 🎂</h2>
+    <p>Meko 5 December tak wait nahi hua… excitement zyada ho rahi thi lol. 🤭❤️</p>
+    <div style="font-size:55px;margin:20px">🎁💝🎀</div>
+    <button onclick="revealWish()">Open Your Birthday Surprise 💌</button>
+    <div class="hidden-wish" id="birthday-wish">
+      <div style="font-size:38px">🎂❤️🥹</div>
+      <h2 style="font-size:1.65rem">Happy Birthday in advance!</h2>
+      <p>
+        Meri Chulbuli Maqbuli Patakha, merii pyaari bachi ❤️🎂
+        meko 5 Dec tk ka wait nahi hua, jyda excitement ho ri thi lol heheheh.
+        I love u soo soo soo muchchchchchchxhxhxhhhhhhhh!
+      </p>
+      <p>
+        Tumhe jo bhi gift chahiye ho bdy pe just lmkkk —
+        im all yours, baby gurlll. ❤️🎁
+      </p>
+      <div class="heart">♥</div>
+      <p class="small">Made with love by your bhediya 🐺</p>
+    </div>
+  </div>
+</section>
+
+<footer>Our Little Universe · Vardhan & Varsha ❤️</footer>
+
+<script>
+const messages = [
+  "Tumhari eyes, tumhari cute si laugh, beautiful hair, tumhara funny personality… aur jab tum pyaar se mujhe apna bolti ho na, bas dil khush ho jaata hai. You make me feel special in so many little ways. You're my dream girl. ❤️",
+  "Jab tumne pehli baar ILY bola tha na, that moment meant so much to me. Aaj bhi uske baare mein sochta hoon toh smile aa jaati hai. I'm so happy ki hum saath hain. 🥹💗",
+  "Tumhare funny filters, gaming ke time random baatein, aur sabke saamne mujhe tease karna 😂 Tumhari ye chaotic side mujhe itna hasaati hai. Please apni ye funny wali side kabhi mat khona. 🤭",
+  "Main tumhare saath rehna, tumhe pyaar karna, tumhari baatein sunna aur tumhe support karna chahta hoon. Kyunki tu meri biwi h 🤭❤️ (future ka cute sa dream hai, madam!).",
+  "Mera promise hai ki main tumhare dreams ko support karunga, tumhari baat sununga aur mushkil waqt mein tumhare saath khade rehne ki poori koshish karunga. I hope hum dono saath grow karein aur apni little universe banayein. 💞"
+];
+
+function showMessage(index) {
+  const box = document.getElementById("heart-message");
+  box.textContent = messages[index];
+  box.classList.add("show");
+}
+
+function revealWish() {
+  const wish = document.getElementById("birthday-wish");
+  wish.classList.toggle("show");
+  if (wish.classList.contains("show")) {
+    wish.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+</script>
 </body>
 </html>
